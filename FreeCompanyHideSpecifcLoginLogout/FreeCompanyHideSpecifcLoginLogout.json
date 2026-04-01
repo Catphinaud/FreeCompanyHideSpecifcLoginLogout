@@ -1,0 +1,12 @@
+{
+  "Author": "Catphinaud",
+  "Name": "FC Hide Specifc Login / Logout",
+  "Punchline": "Hide FC login/logout spam.",
+  "Description": "Lil plugin to hide the login/logout for specific free company members who never speak yet logs in/out 20 times an hour",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "freecompany",
+    "chat",
+    "filter"
+  ]
+}
