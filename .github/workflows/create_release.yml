@@ -16,7 +16,7 @@ jobs:
       solution_name: FreeCompanyHideSpecifcLoginLogout
       build_configuration: Release
       personal_plugin_repo: Catphinaud/DalamudPlugins
-      personal_plugin_repo_branch: master
+      personal_plugin_repo_branch: main
       plugin_dir: FreeCompanyHideSpecifcLoginLogout
       release_name: FreeCompanyHideSpecifcLoginLogout
     secrets: inherit
