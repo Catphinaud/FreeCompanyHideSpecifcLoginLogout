@@ -30,9 +30,6 @@ public sealed class ConfigWindow : Window, IDisposable
 
     public override void Draw()
     {
-        ImGui.TextWrapped("Hide Free Company login/logout chat lines for specific members.");
-        ImGui.Separator();
-
         if (ImGui.BeginTabBar("##fcll_tab_bar"))
         {
             DrawConfigTab();
