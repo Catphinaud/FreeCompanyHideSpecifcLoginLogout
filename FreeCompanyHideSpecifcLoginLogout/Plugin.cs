@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Dalamud.Game.Chat;
 using Dalamud.Game.Command;
 using Dalamud.Game.Gui;
 using Dalamud.Game.Text;
@@ -139,22 +140,14 @@ public sealed class Plugin : IDalamudPlugin
         this._configWindow.BringToFront();
     }
 
-    private void OnChatMessageHandled(
-        XivChatType type,
-        int senderId,
-        ref SeString sender,
-        ref SeString message,
-        ref bool isHandled)
+    private void OnChatMessageHandled(IHandleableChatMessage message)
     {
-        _ = senderId;
-        _ = sender;
-
-        if (isHandled)
+        if (message.IsHandled)
         {
             return;
         }
 
-        if (!type.IsFreeCompanyLoginLogout())
+        if (!message.LogKind.IsFreeCompanyLoginLogout())
         {
             return;
         }
@@ -166,7 +159,7 @@ public sealed class Plugin : IDalamudPlugin
             return;
         }
 
-        var messageText = message.TextValue;
+        var messageText = message.Message.TextValue;
         if (string.IsNullOrWhiteSpace(messageText))
         {
             return;
@@ -182,7 +175,7 @@ public sealed class Plugin : IDalamudPlugin
             if (messageText.Contains(configuredName.Trim(), StringComparison.OrdinalIgnoreCase))
             {
                 this._fcLoginLogoutHiddenCount++;
-                isHandled = true;
+                message.PreventOriginal();
                 this.AppendLog($"Hidden login/logout message for '{configuredName.Trim()}'.");
                 return;
             }
